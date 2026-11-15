@@ -1428,9 +1428,9 @@
     "semantic_hash": ""
   },
   "SCRIPTS-MACREPAIR/wifi/wifi_correcao_otimizacao.sh": {
-    "mtime": 1787612798.5811992,
-    "seen": 1789609793.929251,
-    "ast_hash": "df3b393f0c47442dba3ab16ab7b059cc",
+    "mtime": 1794756725.9306383,
+    "seen": 1794756827.603307,
+    "ast_hash": "2501af3dd94af09d208175452b67a070",
     "semantic_hash": ""
   },
   "SCRIPTS-MACREPAIR/wifi/wifi_diagnostico_completo.sh": {
@@ -1440,9 +1440,9 @@
     "semantic_hash": ""
   },
   "SCRIPTS-MACREPAIR/wifi/wifi_engine.sh": {
-    "mtime": 1787612798.5827281,
-    "seen": 1789609793.929253,
-    "ast_hash": "cfd0ef137da17e94a021a4a36a937c84",
+    "mtime": 1794756771.5858092,
+    "seen": 1794756827.603345,
+    "ast_hash": "c41994f8365cfde5ef6a2cc76fb0fcef",
     "semantic_hash": ""
   },
   "macos_use/__init__.py": {
@@ -14705,30 +14705,6 @@
     "ast_hash": "9192ae9b6b3de832123c3757cb7d31d4",
     "semantic_hash": ""
   },
-  "backup-variaveis/20261029_140753/auth.json": {
-    "mtime": 1793293673.480636,
-    "seen": 1793294372.65095,
-    "ast_hash": "0bd517ca26889881e009acf6b092ecbe",
-    "semantic_hash": ""
-  },
-  "backup-variaveis/claude-settings.json": {
-    "mtime": 1793291219.742742,
-    "seen": 1793294372.6509519,
-    "ast_hash": "94f5254b83cb0c915bebff5cd7b05e1d",
-    "semantic_hash": ""
-  },
-  "backup-variaveis/claude.json": {
-    "mtime": 1793291219.7460856,
-    "seen": 1793294372.650953,
-    "ast_hash": "c3eba2bbabde77263ff907e80e06c77e",
-    "semantic_hash": ""
-  },
-  "backup-variaveis/gemini-settings.json": {
-    "mtime": 1793291219.7560291,
-    "seen": 1793294372.650953,
-    "ast_hash": "dfe2b0b7ddec780af39ae4a94b69482e",
-    "semantic_hash": ""
-  },
   "rtm-passagens-workflow.json": {
     "mtime": 1793196796.2775583,
     "seen": 1793294372.6881511,
@@ -14736,8 +14712,8 @@
     "semantic_hash": ""
   },
   "scripts/switch-provider.sh": {
-    "mtime": 1793294362.125691,
-    "seen": 1793294372.68834,
+    "mtime": 1793307625.1036682,
+    "seen": 1794756827.6473012,
     "ast_hash": "75fe0cb87842a2308d04a3b42bcaafc8",
     "semantic_hash": ""
   },
@@ -14891,18 +14867,6 @@
     "ast_hash": "ad102616e6dbc08e5e93e702b833f051",
     "semantic_hash": ""
   },
-  "backup-variaveis/20261029_140753/cc-switch-codex.txt": {
-    "mtime": 1793293673.8198493,
-    "seen": 1793294372.7205482,
-    "ast_hash": "2047813c73d6149b75d46e5c4b00b595",
-    "semantic_hash": ""
-  },
-  "backup-variaveis/cc-switch-active-providers.txt": {
-    "mtime": 1793291220.0184634,
-    "seen": 1793294372.720549,
-    "ast_hash": "f4b69b3fd95a791e9ba4cdf1fe090f11",
-    "semantic_hash": ""
-  },
   "implementation_plan.md": {
     "mtime": 1793293389.814271,
     "seen": 1793294372.727755,
@@ -14919,6 +14883,42 @@
     "mtime": 1793293874.774107,
     "seen": 1793294372.729019,
     "ast_hash": "b720015fd428243ba835f3be17851f5d",
+    "semantic_hash": ""
+  },
+  "script/apple-mail-account-setup.py": {
+    "mtime": 1794323738.8357718,
+    "seen": 1794756827.6470919,
+    "ast_hash": "0d36f61905d59b9d02cfadcce8d513d1",
+    "semantic_hash": ""
+  },
+  "script/test_apple_mail_setup.py": {
+    "mtime": 1794266768.8297846,
+    "seen": 1794756827.647094,
+    "ast_hash": "618ae51f3d53b73dd7938eeb04b32540",
+    "semantic_hash": ""
+  },
+  "setup-zoho-mail.sh": {
+    "mtime": 1794268943.1739466,
+    "seen": 1794756827.647302,
+    "ast_hash": "51837e7a7a697dc44321a0ea87a1c297",
+    "semantic_hash": ""
+  },
+  "zoho-config-template.json": {
+    "mtime": 1794268921.6966243,
+    "seen": 1794756827.6483421,
+    "ast_hash": "d21c0b36d30a3ea86f59ca32ec485565",
+    "semantic_hash": ""
+  },
+  "apple-mail-imap-setup.skill": {
+    "mtime": 1794266780.3546422,
+    "seen": 1794756827.6821089,
+    "ast_hash": "774ead08ababaae5dfa6238614c6d742",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Auditoria-Favoritos-Safari_746e75a8.md": {
+    "mtime": 1790691607.1789289,
+    "seen": 1794756827.689954,
+    "ast_hash": "5a47f5aaf00e9d1bceac7235cd8fc947",
     "semantic_hash": ""
   }
 }

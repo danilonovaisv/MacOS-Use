@@ -1,0 +1,83 @@
+=== RELATÓRIO PÓS-CORREÇÃO WI-FI ===
+Sun Nov 15 12:52:54 -03 2026
+
+Interface Física : en0
+Serviço Lógico   : Wi-Fi
+
+=== TELEMETRIA DE RÁDIO (Sinal e Banda) ===
+    SSID                 : Big e Danilo
+    BSSID                : e8:45:8b:cc:a5:b7
+    RSSI                 : -58 dBm
+    Noise                : -86 dBm
+    Tx Rate              : 408.0 Mbps
+    Security             : WPA2 Personal
+    PHY Mode             : 11ax
+    Channel              : 5g149/80
+    Supported Channels   : 2g1/20,2g2/20,2g3/20,2g4/20,2g5/20,2g6/20,2g7/20,2g8/20,2g9/20,2g10/20,2g11/20,2g12/20,2g13/20,5g36/20,5g40/20,5g44/20,5g48/20,5g52/20,5g56/20,5g60/20,5g64/20,5g100/20,5g104/20,5g108/20,5g112/20,5g116/20,5g120/20,5g124/20,5g128/20,5g132/20,5g136/20,5g140/20,5g144/20,5g149/20,5g153/20,5g157/20,5g161/20,5g165/20,5g36/40,5g40/40,5g44/40,5g48/40,5g52/40,5g56/40,5g60/40,5g64/40,5g100/40,5g104/40,5g108/40,5g112/40,5g116/40,5g120/40,5g124/40,5g128/40,5g132/40,5g136/40,5g140/40,5g144/40,5g149/40,5g153/40,5g157/40,5g161/40,5g36/80,5g40/80,5g44/80,5g48/80,5g52/80,5g56/80,5g60/80,5g64/80,5g100/80,5g104/80,5g108/80,5g112/80,5g116/80,5g120/80,5g124/80,5g128/80,5g132/80,5g136/80,5g140/80,5g144/80,5g149/80,5g153/80,5g157/80,5g161/80
+    Channel Sequence       : 149++ 0 149++ 0 0 149++ 149++ 149++ 6 0 149++ 0 0 149++ 149++ 149++
+    Master Channel         : 6/0
+
+=== STATUS AWDL (AirDrop / Sidecar) ===
+Interface AWDL  : awdl0 (active)
+
+=== DNS ATIVO ===
+1.1.1.1
+1.0.0.1
+2606:4700:4700::1111
+2606:4700:4700::1001
+
+=== ENDEREÇOS IP ===
+	inet6 fe80::830:d7f7:c0c:f529%en0 prefixlen 64 secured scopeid 0xf 
+	inet 192.168.15.21 netmask 0xffffff00 broadcast 192.168.15.255
+
+=== DHCP PACKET INFO ===
+op = BOOTREPLY
+htype = 1
+flags = 0x0
+hlen = 6
+hops = 0
+xid = 0x5a1c6a7c
+secs = 0
+ciaddr = 0.0.0.0
+yiaddr = 192.168.15.21
+siaddr = 0.0.0.0
+giaddr = 0.0.0.0
+chaddr = ee:f:41:ab:9b:40
+sname = 
+file = 
+options:
+Options count is 9
+dhcp_message_type (uint8): ACK 0x5
+server_identifier (ip): 192.168.15.1
+lease_time (uint32): 0x3840
+subnet_mask (ip): 255.255.255.0
+router (ip_mult): {192.168.15.1}
+domain_name_server (ip_mult): {8.8.8.8, 8.8.4.4}
+domain_name (string): Home
+nb_over_tcpip_name_server (ip_mult): {192.168.15.1}
+end (none): 
+
+=== PING ROUTER (Gateway Dinâmico) ===
+Gateway detectado: 192.168.15.1
+PING 192.168.15.1 (192.168.15.1): 56 data bytes
+64 bytes from 192.168.15.1: icmp_seq=0 ttl=64 time=8.535 ms
+64 bytes from 192.168.15.1: icmp_seq=1 ttl=64 time=5.084 ms
+64 bytes from 192.168.15.1: icmp_seq=2 ttl=64 time=6.657 ms
+64 bytes from 192.168.15.1: icmp_seq=3 ttl=64 time=10.102 ms
+64 bytes from 192.168.15.1: icmp_seq=4 ttl=64 time=15.369 ms
+
+--- 192.168.15.1 ping statistics ---
+5 packets transmitted, 5 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 5.084/9.149/15.369/3.541 ms
+
+=== PING CLOUDFLARE (1.1.1.1) ===
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: icmp_seq=0 ttl=58 time=6.196 ms
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=58 time=8.240 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=58 time=6.364 ms
+64 bytes from 1.1.1.1: icmp_seq=3 ttl=58 time=10.335 ms
+64 bytes from 1.1.1.1: icmp_seq=4 ttl=58 time=9.231 ms
+
+--- 1.1.1.1 ping statistics ---
+5 packets transmitted, 5 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 6.196/8.073/10.335/1.608 ms

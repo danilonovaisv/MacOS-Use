@@ -128,22 +128,22 @@ manage_dns() {
 
   case "$profile" in
     cloudflare)
-      echo -e "• Aplicando DNS Cloudflare (1.1.1.1 / 1.0.0.1) em '${svc}'..."
-      sudo networksetup -setdnsservers "$svc" 1.1.1.1 1.0.0.1
+      echo -e "• Aplicando DNS Cloudflare Dual-Stack (1.1.1.1 / 1.0.0.1 + IPv6) em '${svc}'..."
+      sudo networksetup -setdnsservers "$svc" 1.1.1.1 1.0.0.1 2606:4700:4700::1111 2606:4700:4700::1001
       flush_dns
-      echo -e "${GREEN}[OK] DNS Cloudflare ativado. Backup salvo em ${backup_file}${NC}"
+      echo -e "${GREEN}[OK] DNS Cloudflare ativado (IPv4 + IPv6). Backup salvo em ${backup_file}${NC}"
       ;;
     google)
-      echo -e "• Aplicando DNS Google (8.8.8.8 / 8.8.4.4) em '${svc}'..."
-      sudo networksetup -setdnsservers "$svc" 8.8.8.8 8.8.4.4
+      echo -e "• Aplicando DNS Google Dual-Stack (8.8.8.8 / 8.8.4.4 + IPv6) em '${svc}'..."
+      sudo networksetup -setdnsservers "$svc" 8.8.8.8 8.8.4.4 2001:4860:4860::8888 2001:4860:4860::8844
       flush_dns
-      echo -e "${GREEN}[OK] DNS Google ativado. Backup salvo em ${backup_file}${NC}"
+      echo -e "${GREEN}[OK] DNS Google ativado (IPv4 + IPv6). Backup salvo em ${backup_file}${NC}"
       ;;
     quad9)
-      echo -e "• Aplicando DNS Quad9 Seguro (9.9.9.9 / 149.112.112.112) em '${svc}'..."
-      sudo networksetup -setdnsservers "$svc" 9.9.9.9 149.112.112.112
+      echo -e "• Aplicando DNS Quad9 Seguro Dual-Stack (9.9.9.9 / 149.112.112.112 + IPv6) em '${svc}'..."
+      sudo networksetup -setdnsservers "$svc" 9.9.9.9 149.112.112.112 2620:fe::fe 2620:fe::9
       flush_dns
-      echo -e "${GREEN}[OK] DNS Quad9 ativado. Backup salvo em ${backup_file}${NC}"
+      echo -e "${GREEN}[OK] DNS Quad9 ativado (IPv4 + IPv6). Backup salvo em ${backup_file}${NC}"
       ;;
     dhcp|empty|reset)
       echo -e "• Restaurando DNS para automático (DHCP) em '${svc}'..."
@@ -388,7 +388,10 @@ main() {
   svc=$(get_wifi_service "$iface")
 
   if [[ "$save_report" == "true" ]]; then
-    local target_dir="${custom_report_path:-$HOME/Desktop}"
+    local script_dir="$(cd "$(dirname "$0")" && pwd)"
+    local default_reports_dir="$(cd "$script_dir/../.." 2>/dev/null && pwd)/reports"
+    mkdir -p "$default_reports_dir" 2>/dev/null || default_reports_dir="$HOME/Desktop"
+    local target_dir="${custom_report_path:-$default_reports_dir}"
     local report_file="${target_dir}/wifi_relatorio_$(date +%Y%m%d_%H%M%S).txt"
     mkdir -p "$(dirname "$report_file")"
     echo -e "${CYAN}Gravando log da execução em: ${report_file}${NC}"

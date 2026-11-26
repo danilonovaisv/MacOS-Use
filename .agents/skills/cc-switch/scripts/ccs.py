@@ -227,11 +227,12 @@ def _write_live_config(app, cfg):
         auth_path.write_text(json.dumps(cfg.get("auth", {}), indent=2))
         config_str = cfg.get("config", "")
         if config_str:
-            existing_mcp = _extract_codex_mcp(config_path)
+            existing_extra = _extract_codex_extra(config_path)
             config_path.write_text(config_str)
-            if existing_mcp and "[mcp_servers" not in config_str:
+            if existing_extra:
                 with open(config_path, "a") as f:
-                    f.write("\n" + existing_mcp)
+                    f.write("\n" + existing_extra + "\n")
+        _write_codex_model_catalog(cfg.get("modelCatalog"))
 
     elif app == "gemini":
         env_path = LIVE_CONFIGS["gemini"]["env"]
@@ -256,20 +257,70 @@ def _write_live_config(app, cfg):
         config_path.write_text(json.dumps(cfg, indent=2) + "\n")
 
 
-def _extract_codex_mcp(config_path):
+def _extract_codex_extra(config_path):
+    """Preserve non-provider TOML sections ([mcp_servers], [desktop], [plugins], etc.) for Codex App & CLI."""
     if not config_path.exists():
         return ""
     lines = config_path.read_text().split("\n")
-    mcp_lines, in_mcp = [], False
+    extra_lines, keep = [], False
     for line in lines:
-        if line.strip().startswith("[mcp_servers"):
-            in_mcp = True
-        elif line.strip().startswith("[") and not line.strip().startswith("[mcp_servers"):
-            if in_mcp:
-                in_mcp = False
-        if in_mcp:
-            mcp_lines.append(line)
-    return "\n".join(mcp_lines)
+        stripped = line.strip()
+        if stripped.startswith("["):
+            if stripped.startswith("[model_providers") or stripped.startswith("[profiles"):
+                keep = False
+            else:
+                keep = True
+        if keep:
+            extra_lines.append(line)
+    return "\n".join(extra_lines).strip()
+
+
+def _write_codex_model_catalog(catalog_cfg):
+    """Sync modelCatalog from CC Switch DB to ~/.codex/cc-switch-model-catalog.json for Codex Desktop App."""
+    if not catalog_cfg or not isinstance(catalog_cfg, dict):
+        return
+    models = catalog_cfg.get("models", [])
+    if not models:
+        return
+    catalog_path = Path.home() / ".codex" / "cc-switch-model-catalog.json"
+    codex_models = []
+    for idx, m in enumerate(models):
+        slug = m.get("model") or m.get("slug") or "auto"
+        display = m.get("displayName") or m.get("display_name") or slug
+        ctx = m.get("contextWindow") or m.get("context_window") or 131072
+        codex_models.append({
+            "additional_speed_tiers": [],
+            "availability_nux": None,
+            "base_instructions": "You are Codex, a coding agent. You and the user share the same workspace and collaborate to achieve the user's goals.",
+            "context_window": ctx,
+            "default_reasoning_level": "medium",
+            "default_reasoning_summary": "none",
+            "description": display,
+            "display_name": display,
+            "effective_context_window_percent": 90,
+            "experimental_supported_tools": [],
+            "input_modalities": ["text", "image"],
+            "max_context_window": ctx,
+            "priority": 1000 + idx,
+            "service_tiers": [],
+            "shell_type": "shell_command",
+            "slug": slug,
+            "support_verbosity": False,
+            "supported_in_api": True,
+            "supported_reasoning_levels": [
+                {"description": "Low Reasoning", "effort": "low"},
+                {"description": "Medium Reasoning", "effort": "medium"},
+                {"description": "High Reasoning", "effort": "high"},
+            ],
+            "supports_image_detail_original": False,
+            "supports_parallel_tool_calls": True,
+            "supports_reasoning_summaries": True,
+            "supports_search_tool": False,
+            "truncation_policy": {"limit": 10000, "mode": "bytes"},
+            "upgrade": None,
+            "visibility": "list",
+        })
+    catalog_path.write_text(json.dumps({"models": codex_models}, indent=2) + "\n")
 
 
 # ── MCP commands ─────────────────────────────────────────────────────

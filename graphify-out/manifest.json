@@ -14688,9 +14688,9 @@
     "semantic_hash": ""
   },
   ".agents/skills/cc-switch/scripts/ccs.py": {
-    "mtime": 1793288256.0096529,
-    "seen": 1793294372.641304,
-    "ast_hash": "45dd21841b429e3ed08a10b9f9d1ff60",
+    "mtime": 1795553835.5446024,
+    "seen": 1795553914.065341,
+    "ast_hash": "d467a252cdd38ebef724886dca18139e",
     "semantic_hash": ""
   },
   ".agents/skills/use-freellmapi/skill-review-report.json": {
@@ -14919,6 +14919,18 @@
     "mtime": 1790691607.1789289,
     "seen": 1794756827.689954,
     "ast_hash": "5a47f5aaf00e9d1bceac7235cd8fc947",
+    "semantic_hash": ""
+  },
+  "_infra/SETUP_REPORT.md": {
+    "mtime": 1794946766.427384,
+    "seen": 1795553914.1875892,
+    "ast_hash": "18350ddbf49af8c0690942ed15cccb56",
+    "semantic_hash": ""
+  },
+  "reports/wifi_pos_correcao_20261115_125241.txt": {
+    "mtime": 1794757983.200644,
+    "seen": 1795553914.198755,
+    "ast_hash": "dd69e69a4855381d400cdb7e5ee9d4ba",
     "semantic_hash": ""
   }
 }

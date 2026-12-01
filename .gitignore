@@ -17,4 +17,7 @@ freellmapi-keys.env
 logs/
 *.ipynb
 backup-variaveis/
+_infra/backup/
+*.bak
+
 

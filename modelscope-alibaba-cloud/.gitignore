@@ -1,0 +1,21 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Never commit Alibaba Cloud CLI config or credentials
+.aliyun/
+config.json
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store

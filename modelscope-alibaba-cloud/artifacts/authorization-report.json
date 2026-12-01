@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-11-26T13:28:55-03:00",
+  "phase": "RAM_DIAGNOSTICS",
+  "profile": "modelscope-binding",
+  "identityType": "Account",
+  "ramApiAccessible": true,
+  "existingRoles": [
+    "AliyunServiceRoleForAccessAnalyzer",
+    "AliyunServiceRoleForResourceMetaCenter"
+  ],
+  "existingCustomPolicies": [],
+  "modelScopeRequirements": {
+    "ProvisionExternalApplicationPolicy": {
+      "requiredForMainAccount": false,
+      "requiredForRamUser": true,
+      "present": false
+    },
+    "VendorCrossAccountMODELSCOPERolePolicy": {
+      "requiredForServiceAuthorization": true,
+      "present": false,
+      "note": "Created automatically during ModelScope Main Account authorization flow (Section 1.2 of official doc)."
+    },
+    "VendorCrossAccountMODELSCOPERole": {
+      "requiredForServiceAuthorization": true,
+      "present": false,
+      "expectedTrustPrincipal": "acs:ram::1970854481833065:user/cosplay",
+      "note": "Created automatically during ModelScope Main Account authorization flow (Section 1.2 of official doc)."
+    }
+  },
+  "ramChangesApplied": false,
+  "leastPrivilegeCompliant": true
+}

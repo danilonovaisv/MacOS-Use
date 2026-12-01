@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-11-26T13:48:55-03:00",
+  "phase": "MODELSCOPE_BINDING",
+  "status": "BLOCKED: ACCOUNT_COMPATIBILITY",
+  "internalErrorCodes": ["E006", "E007", "E014"],
+  "modelscope": {
+    "authenticated": true,
+    "username": "danilonovaisv",
+    "settingsUrl": "https://modelscope.cn/my/settings/account",
+    "observedBindingStatus": "Account not bound",
+    "observedPlatformNotice": "Welcome to ModelScope community! If you can register with a mainland China +86 phone number, you'll have access to our full-fledged services."
+  },
+  "bindingFlowObserved": {
+    "entryUrl": "https://modelscope.cn/auth/platform/open",
+    "oauthRedirectOrigin": "https://signin.aliyun.com",
+    "loginPageOrigin": "https://account.aliyun.com",
+    "targetAlibabaCloudSite": "CN (aliyun.com)",
+    "internationalSiteOptionOffered": false
+  },
+  "accountCompatibility": {
+    "authenticatedCliSiteType": "INTL (alibabacloud.com)",
+    "authenticatedAccountIdMasked": "5269********8100",
+    "accountCountryRegion": "Brazil",
+    "compatibleWithModelScopeCnBinding": false,
+    "reason": "ModelScope.cn OAuth binding redirects exclusively to Alibaba Cloud China (account.aliyun.com / signin.aliyun.com), which is a segregated identity domain from Alibaba Cloud International (alibabacloud.com). Real-name verification on CN is also required."
+  },
+  "userConsentSubmitted": false,
+  "officialAlternatives": [
+    "Bind using a separate Alibaba Cloud China (aliyun.com) account with real-name verification if available.",
+    "Use Alibaba Cloud Model Studio (DashScope International) directly on alibabacloud.com with the verified INTL account 5269********8100."
+  ]
+}

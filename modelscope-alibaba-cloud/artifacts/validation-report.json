@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-11-26T13:48:55-03:00",
+  "phase": "INTEGRATION_VALIDATION",
+  "overallStatus": "BLOCKED",
+  "layers": {
+    "layer01_cliAuthentication": {
+      "status": "VERIFIED",
+      "evidence": [
+        "Profile modelscope-binding registered in ~/.aliyun/config.json (mode=OAuth, siteType=INTL, region=ap-southeast-1, status=Valid)",
+        "aliyun sts GetCallerIdentity --profile modelscope-binding succeeded (AccountId=5269********8100, IdentityType=Account, RequestId=01A218B7-0CFA-3236-915B-248A802F803E)"
+      ]
+    },
+    "layer02_accountBinding": {
+      "status": "BLOCKED",
+      "blockerCode": "BLOCKED: ACCOUNT_COMPATIBILITY (E006, E007)",
+      "evidence": [
+        "ModelScope account danilonovaisv confirmed logged in and UNBOUND at https://modelscope.cn/my/settings/account",
+        "Official binding redirect targets https://account.aliyun.com (China site) only; authenticated account 5269********8100 is Alibaba Cloud International (INTL / Brazil)"
+      ]
+    },
+    "layer03_serviceAuthorization": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "RAM ListRoles & ListPolicies confirmed VendorCrossAccountMODELSCOPERole and VendorCrossAccountMODELSCOPERolePolicy are not present on account 5269********8100",
+        "Cannot be verified until Layer 02 binding completes on a compatible account"
+      ]
+    }
+  }
+}

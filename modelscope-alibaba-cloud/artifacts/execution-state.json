@@ -1,0 +1,49 @@
+{
+  "project": "modelscope-alibaba-cloud-binding",
+  "status": "BLOCKED",
+  "environment": {
+    "os": "macOS 27.3 (Darwin)",
+    "architecture": "arm64",
+    "cliInstalled": true,
+    "cliVersion": "3.5.4"
+  },
+  "authentication": {
+    "profile": "modelscope-binding",
+    "mode": "OAuth",
+    "siteType": "INTL",
+    "authenticated": true,
+    "identityVerified": true
+  },
+  "modelscope": {
+    "authenticated": true,
+    "accountBound": false,
+    "bindingVerified": false
+  },
+  "authorization": {
+    "requirementsVerified": true,
+    "ramVerified": true,
+    "userConsentReceived": false,
+    "serviceAuthorizationVerified": false
+  },
+  "security": {
+    "credentialsExposed": false,
+    "paidResourcesCreated": false
+  },
+  "blockers": [
+    "BLOCKED: ACCOUNT_COMPATIBILITY (E006/E007) — Authenticated Alibaba Cloud account 5269********8100 is International (INTL / Brazil), whereas ModelScope.cn binding redirects exclusively to Alibaba Cloud China (account.aliyun.com / signin.aliyun.com) and requires CN real-name verification."
+  ],
+  "pendingUserActions": [
+    "Option A: If you have a separate Alibaba Cloud China (aliyun.com) account, log in on the open account.aliyun.com tab and confirm consent to complete binding.",
+    "Option B: If you only have the International (alibabacloud.com) account 5269********8100, use Alibaba Cloud Model Studio (DashScope International) directly instead of ModelScope.cn binding."
+  ],
+  "evidence": [
+    "Official ModelScope doc inspected: https://modelscope.cn/docs/accounts/aliyun-binding-and-authorization",
+    "Official Alibaba Cloud CLI docs inspected via Context7 (/websites/help_aliyun_zh_cli) and Firecrawl",
+    "Local environment inspected: aliyun 3.5.4 installed at /opt/homebrew/bin/aliyun",
+    "CLI OAuth profile modelscope-binding configured (mode=OAuth, siteType=INTL, region=ap-southeast-1, status=Valid)",
+    "STS GetCallerIdentity succeeded: IdentityType=Account, AccountId=5269********8100, RequestId=01A218B7-0CFA-3236-915B-248A802F803E",
+    "RAM ListRoles & ListPolicies succeeded: VendorCrossAccountMODELSCOPERole and VendorCrossAccountMODELSCOPERolePolicy absent",
+    "ModelScope account danilonovaisv verified logged in and UNBOUND; official binding redirects exclusively to account.aliyun.com (CN)"
+  ],
+  "lastUpdatedAt": "2026-11-26T13:48:55-03:00"
+}

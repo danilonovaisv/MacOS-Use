@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-11-26T13:48:55-03:00",
+  "phase": "SECURITY_AUDIT",
+  "status": "PASSED",
+  "checks": {
+    "officialAuthOnly": true,
+    "leastPrivilegeEnforced": true,
+    "credentialsExposedInWorkspace": false,
+    "unmaskedAccountIdInArtifacts": false,
+    "cliConfigCopiedToWorkspace": false,
+    "existingProfilesModified": false,
+    "ramPoliciesOrRolesModified": false,
+    "paidResourcesCreated": false,
+    "securityControlsBypassed": false,
+    "autoCommitPerformed": false
+  },
+  "gitignoreVerified": true,
+  "sensitiveFilesProtected": [
+    "~/.aliyun/config.json (never read or copied into workspace)"
+  ]
+}

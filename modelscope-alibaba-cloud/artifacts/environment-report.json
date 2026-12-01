@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-11-26T12:28:30-03:00",
+  "phase": "ENVIRONMENT_DISCOVERY",
+  "system": {
+    "os": "Darwin",
+    "osProduct": "macOS",
+    "osVersion": "27.3",
+    "osBuild": "26C5047e",
+    "architecture": "arm64",
+    "shell": "/bin/zsh",
+    "executionEnvironment": "local"
+  },
+  "tools": {
+    "aliyun": {
+      "installed": true,
+      "path": "/opt/homebrew/bin/aliyun",
+      "version": "3.5.4",
+      "oauthSupported": true
+    },
+    "brew": {
+      "installed": true,
+      "path": "/opt/homebrew/bin/brew"
+    },
+    "curl": {
+      "installed": true,
+      "path": "/usr/bin/curl"
+    },
+    "git": {
+      "installed": true,
+      "path": "/usr/bin/git"
+    },
+    "python3": {
+      "installed": true,
+      "path": "/Users/danilonovais/.pyenv/shims/python3"
+    },
+    "node": {
+      "installed": true,
+      "path": "/Users/danilonovais/.local/bin/node"
+    },
+    "npx": {
+      "installed": true,
+      "path": "/Users/danilonovais/.local/bin/npx"
+    }
+  },
+  "browsers": {
+    "available": true,
+    "detected": [
+      "/Applications/Google Chrome.app",
+      "/Applications/Safari.app",
+      "/Applications/Brave Browser.app"
+    ],
+    "browserAutomationSubagentAvailable": true
+  },
+  "mcpServers": {
+    "context7": "available (resolved /websites/help_aliyun_zh_cli, /modelscope/modelscope)",
+    "firecrawl": "available (scraped official ModelScope & Alibaba Cloud docs)",
+    "playwright": "available",
+    "chromeDevtools": "available"
+  },
+  "aliyunConfig": {
+    "configDirExists": true,
+    "configDirPermissions": "drwxr-xr-x",
+    "configJsonExists": false,
+    "existingProfiles": [],
+    "credentialsInspected": false
+  },
+  "environmentVariables": {
+    "ALIBABA_CLOUD_ACCESS_KEY_ID": "UNSET",
+    "ALIBABA_CLOUD_ACCESS_KEY_SECRET": "UNSET",
+    "ALIBABA_CLOUD_SECURITY_TOKEN": "UNSET",
+    "ALIBABA_CLOUD_REGION_ID": "UNSET",
+    "MODELSCOPE_API_TOKEN": "UNSET"
+  },
+  "connectivity": {
+    "externalDocsVerifiedViaMcp": true,
+    "localTerminalNetworkNote": "Standard sandbox blocks outbound network; live CLI auth/STS/RAM calls will require user-approved unsandboxed execution."
+  }
+}

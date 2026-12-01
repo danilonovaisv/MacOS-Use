@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-11-26T13:36:20-03:00",
+  "phase": "IDENTITY_VERIFICATION",
+  "profile": "modelscope-binding",
+  "authenticationMode": "OAuth",
+  "siteTypeObserved": "INTL",
+  "defaultRegionConfigured": true,
+  "defaultRegion": "ap-southeast-1",
+  "profileStatus": "Valid",
+  "stsVerified": true,
+  "userConfirmedIdentity": true,
+  "accountCountryRegion": "Brazil",
+  "callerIdentity": {
+    "AccountIdMasked": "5269********8100",
+    "ArnMasked": "acs:ram::5269********8100:root",
+    "IdentityType": "Account",
+    "PrincipalIdMasked": "5269********8100",
+    "UserIdMasked": "5269********8100",
+    "RequestId": "01A218B7-0CFA-3236-915B-248A802F803E"
+  },
+  "notes": [
+    "Default region ap-southeast-1 set on profile modelscope-binding.",
+    "aliyun configure list reports modelscope-binding as Valid (OAuth@INTL).",
+    "aliyun sts GetCallerIdentity --profile modelscope-binding succeeded without extra flags (Layer 1 verified)."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "macos-use-orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scripts de orquestração para alternar agentes e apps locais entre FreeLLMAPI e seus provedores oficiais via CC Switch.",
+  "scripts": {
+    "freellmapi:status": "./scripts/switch-provider.sh status",
+    "freellmapi:start": "./scripts/switch-provider.sh freellmapi all",
+    "freellmapi:stop": "./scripts/switch-provider.sh official all",
+    "freellmapi:start:all": "./scripts/switch-provider.sh freellmapi all-extended",
+    "freellmapi:stop:all": "./scripts/switch-provider.sh official all-extended",
+
+    "codex:start": "./scripts/switch-provider.sh freellmapi codex",
+    "codex:stop": "./scripts/switch-provider.sh official codex",
+    "codex:app:start": "./scripts/switch-provider.sh freellmapi codex-app",
+    "codex:app:stop": "./scripts/switch-provider.sh official codex-app",
+    "codex:cli:start": "./scripts/switch-provider.sh freellmapi codex-cli",
+    "codex:cli:stop": "./scripts/switch-provider.sh official codex-cli",
+
+    "claude:start": "./scripts/switch-provider.sh freellmapi claude-all",
+    "claude:stop": "./scripts/switch-provider.sh official claude-all",
+    "claude:app:start": "./scripts/switch-provider.sh freellmapi claude-desktop",
+    "claude:app:stop": "./scripts/switch-provider.sh official claude-desktop",
+    "claude:cli:start": "./scripts/switch-provider.sh freellmapi claude",
+    "claude:cli:stop": "./scripts/switch-provider.sh official claude",
+
+    "antigravity:start": "./scripts/switch-provider.sh freellmapi antigravity",
+    "antigravity:stop": "./scripts/switch-provider.sh official antigravity",
+    "antigravity:app:start": "./scripts/switch-provider.sh freellmapi antigravity-app",
+    "antigravity:app:stop": "./scripts/switch-provider.sh official antigravity-app",
+    "antigravity:cli:start": "./scripts/switch-provider.sh freellmapi antigravity-cli",
+    "antigravity:cli:stop": "./scripts/switch-provider.sh official antigravity-cli",
+    "gemini:start": "./scripts/switch-provider.sh freellmapi gemini",
+    "gemini:stop": "./scripts/switch-provider.sh official gemini",
+
+    "grok:start": "./scripts/switch-provider.sh freellmapi grok",
+    "grok:stop": "./scripts/switch-provider.sh official grok",
+    "grok:app:start": "./scripts/switch-provider.sh freellmapi grok-app",
+    "grok:app:stop": "./scripts/switch-provider.sh official grok-app",
+    "grok:cli:start": "./scripts/switch-provider.sh freellmapi grok-cli",
+    "grok:cli:stop": "./scripts/switch-provider.sh official grok-cli",
+
+    "opencode:start": "./scripts/switch-provider.sh freellmapi opencode",
+    "opencode:stop": "./scripts/switch-provider.sh official opencode",
+    "openclaw:start": "./scripts/switch-provider.sh freellmapi openclaw",
+    "openclaw:stop": "./scripts/switch-provider.sh official openclaw",
+    "hermes:start": "./scripts/switch-provider.sh freellmapi hermes",
+    "hermes:stop": "./scripts/switch-provider.sh official hermes"
+  }
+}

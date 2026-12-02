@@ -2256,9 +2256,9 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1793289791.860793,
-    "seen": 1793294372.688342,
-    "ast_hash": "65eb0b6beb458f2ac7debea215c0fe33",
+    "mtime": 1796182400.3875813,
+    "seen": 1796230909.771302,
+    "ast_hash": "033c6d3545c04249d2100bf3c4a96a2b",
     "semantic_hash": ""
   },
   "src/database/db.py": {
@@ -14688,9 +14688,9 @@
     "semantic_hash": ""
   },
   ".agents/skills/cc-switch/scripts/ccs.py": {
-    "mtime": 1795553835.5446024,
-    "seen": 1795553914.065341,
-    "ast_hash": "d467a252cdd38ebef724886dca18139e",
+    "mtime": 1796164844.7794242,
+    "seen": 1796177109.640298,
+    "ast_hash": "743bff76c10ff1f958a197d01f2591ba",
     "semantic_hash": ""
   },
   ".agents/skills/use-freellmapi/skill-review-report.json": {
@@ -14712,9 +14712,9 @@
     "semantic_hash": ""
   },
   "scripts/switch-provider.sh": {
-    "mtime": 1793307625.1036682,
-    "seen": 1794756827.6473012,
-    "ast_hash": "75fe0cb87842a2308d04a3b42bcaafc8",
+    "mtime": 1796164846.5844877,
+    "seen": 1796177109.674769,
+    "ast_hash": "f098a85f721cd8f1e3513fa46e74e27b",
     "semantic_hash": ""
   },
   ".agents/skills/cc-switch/README.md": {
@@ -14928,141 +14928,267 @@
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/authorization-report.json": {
-    "mtime": 1795710569.352997,
-    "seen": 1796146072.420898,
+    "mtime": 1796164374.941416,
+    "seen": 1796177109.673621,
     "ast_hash": "ac7ccb11d8a876861d609783d3cbf149",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/binding-report.json": {
-    "mtime": 1795711768.9661486,
-    "seen": 1796146072.4209,
+    "mtime": 1796164374.9415698,
+    "seen": 1796177109.6736221,
     "ast_hash": "065bbc4917475e19bfb551d78d24e039",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/environment-report.json": {
-    "mtime": 1795706965.0688248,
-    "seen": 1796146072.420901,
+    "mtime": 1796164374.9417117,
+    "seen": 1796177109.673623,
     "ast_hash": "3163bf0e44d72be15c6c808edbac815b",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/execution-state.json": {
-    "mtime": 1795711773.9388025,
-    "seen": 1796146072.420901,
+    "mtime": 1796164374.9418428,
+    "seen": 1796177109.673625,
     "ast_hash": "0174d1b666ee2897f053301335e9939b",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/identity-report.json": {
-    "mtime": 1795710997.6695266,
-    "seen": 1796146072.420903,
+    "mtime": 1796164374.9421792,
+    "seen": 1796177109.6736262,
     "ast_hash": "da92003544b403c7d898b305bb04a70a",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/security-report.json": {
-    "mtime": 1795711770.958857,
-    "seen": 1796146072.420904,
+    "mtime": 1796164374.9423351,
+    "seen": 1796177109.673627,
     "ast_hash": "6c21f2d92dbc1a70b2a586ee8dabe258",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/validation-report.json": {
-    "mtime": 1795711772.4950252,
-    "seen": 1796146072.4209049,
+    "mtime": 1796164374.9424891,
+    "seen": 1796177109.6736279,
     "ast_hash": "d13a4d2f53a8545754baff30c8fa9274",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/scripts/preflight-check.sh": {
-    "mtime": 1795711687.2484012,
-    "seen": 1796146072.4209049,
+    "mtime": 1796164374.9441013,
+    "seen": 1796177109.673629,
     "ast_hash": "34d92cf21143acc9b7560d625ab4207a",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/scripts/validate-integration.sh": {
-    "mtime": 1795711692.0006003,
-    "seen": 1796146072.420906,
+    "mtime": 1796164374.9442663,
+    "seen": 1796177109.67363,
     "ast_hash": "f8aa52da282631e06e4c91e7e77fe0e6",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/scripts/verify-cli.sh": {
-    "mtime": 1795711688.7821505,
-    "seen": 1796146072.420907,
+    "mtime": 1796164374.9444034,
+    "seen": 1796177109.673631,
     "ast_hash": "34b6af58d9fa23478dd8d96478c88dfe",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/scripts/verify-identity.sh": {
-    "mtime": 1795711690.2462907,
-    "seen": 1796146072.420907,
+    "mtime": 1796164374.944544,
+    "seen": 1796177109.673632,
     "ast_hash": "35c467d9bc00f5fa052401721ff95003",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/AGENTS.md": {
-    "mtime": 1795711684.4175222,
-    "seen": 1796146072.451665,
+    "mtime": 1796164374.9410813,
+    "seen": 1796177109.709845,
     "ast_hash": "80529083df3107d2793d71e55b198041",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/README.md": {
-    "mtime": 1795711683.0896716,
-    "seen": 1796146072.4516659,
+    "mtime": 1796164374.9412282,
+    "seen": 1796177109.709847,
     "ast_hash": "56e5ab0f8659e45c834de4ab56a64ef8",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/artifacts/final-report.md": {
-    "mtime": 1795711775.4633422,
-    "seen": 1796146072.4516659,
+    "mtime": 1796164374.9419994,
+    "seen": 1796177109.709849,
     "ast_hash": "71606d7772b102a511211bad43036f1b",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/account-binding.md": {
-    "mtime": 1795711728.4727712,
-    "seen": 1796146072.4516668,
+    "mtime": 1796164374.94269,
+    "seen": 1796177109.709849,
     "ast_hash": "3581924e30de9499c715e5bb8e70e284",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/authentication.md": {
-    "mtime": 1795711726.9696038,
-    "seen": 1796146072.451668,
+    "mtime": 1796164374.9428473,
+    "seen": 1796177109.7098508,
     "ast_hash": "16f19d58fb92da8a08ff59c460128ae5",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/implementation-plan.md": {
-    "mtime": 1795706969.2313955,
-    "seen": 1796146072.451669,
+    "mtime": 1796164374.9430134,
+    "seen": 1796177109.709852,
     "ast_hash": "f0ef431164df8a133eb24a034615b179",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/official-references.md": {
-    "mtime": 1795706967.8006284,
-    "seen": 1796146072.45167,
+    "mtime": 1796164374.9431672,
+    "seen": 1796177109.709853,
     "ast_hash": "954361ee470b200bb44931ae02991527",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/prerequisites.md": {
-    "mtime": 1795711725.5007102,
-    "seen": 1796146072.4516711,
+    "mtime": 1796164374.9433203,
+    "seen": 1796177109.709854,
     "ast_hash": "c3f8828f24b73d4fdd7069fb53b11ca5",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/ram-authorization.md": {
-    "mtime": 1795711730.0946147,
-    "seen": 1796146072.451672,
+    "mtime": 1796164374.9434655,
+    "seen": 1796177109.709855,
     "ast_hash": "4c5575f6c77d82a4ea5d9e94d20d491b",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/rollback.md": {
-    "mtime": 1795711732.9167194,
-    "seen": 1796146072.451673,
+    "mtime": 1796164374.9436471,
+    "seen": 1796177109.709855,
     "ast_hash": "425b0435ceab0eb1dc7410a64ccb5324",
     "semantic_hash": ""
   },
   "modelscope-alibaba-cloud/docs/troubleshooting.md": {
-    "mtime": 1795711731.5026202,
-    "seen": 1796146072.4516742,
+    "mtime": 1796164374.943804,
+    "seen": 1796177109.709856,
     "ast_hash": "c2fd047f9fb8359a208c08f023a10988",
     "semantic_hash": ""
   },
   "prompt-antigravity-wifi-apps.md": {
-    "mtime": 1796142996.2855673,
-    "seen": 1796146072.451924,
+    "mtime": 1796164374.944701,
+    "seen": 1796177109.710057,
     "ast_hash": "ef3a3fe9d803b7e11822999ebd16dbeb",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796164848.440776,
+    "seen": 1796177109.673634,
+    "ast_hash": "554e8f6ca23c9eeab895488e2a2bf492",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/archive-email.sh": {
+    "mtime": 1796182309.0407696,
+    "seen": 1796230909.734526,
+    "ast_hash": "250654c29c008b207fac9c1a24ac1dc0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/create-draft.sh": {
+    "mtime": 1796182309.0408483,
+    "seen": 1796230909.7345269,
+    "ast_hash": "108f77cd6cc499c36a575935fa780656",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/create-reply-draft.sh": {
+    "mtime": 1796182309.0407827,
+    "seen": 1796230909.734528,
+    "ast_hash": "9b191fe3d11805f760f5ea1cb5910072",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/delete-email.sh": {
+    "mtime": 1796182309.0409746,
+    "seen": 1796230909.73453,
+    "ast_hash": "cd4f0b115abdc51209166c9e0e380660",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/get-email-by-id.sh": {
+    "mtime": 1796182309.0410378,
+    "seen": 1796230909.7345312,
+    "ast_hash": "d0b8b36ebd0ddf736f1c4c8f8e7851c9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/get-emails.sh": {
+    "mtime": 1796182309.0412488,
+    "seen": 1796230909.734532,
+    "ast_hash": "2478742d2c007b37617f6e78d43945ff",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/get-unread-count.sh": {
+    "mtime": 1796182309.0410483,
+    "seen": 1796230909.734533,
+    "ast_hash": "bd01d6b7c158bac87595e0ba2ea3f8f6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/list-accounts.sh": {
+    "mtime": 1796182309.0410666,
+    "seen": 1796230909.7345338,
+    "ast_hash": "890a05a54fb46e93131bd0ede4cea5a3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/list-mailboxes.sh": {
+    "mtime": 1796182309.041159,
+    "seen": 1796230909.7345338,
+    "ast_hash": "099c65d59186a41a77df621ed888a916",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/mark-read.sh": {
+    "mtime": 1796182309.041343,
+    "seen": 1796230909.734535,
+    "ast_hash": "7fea996d80388eec74c5d753d0d12106",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/mark-unread.sh": {
+    "mtime": 1796182309.0413356,
+    "seen": 1796230909.734536,
+    "ast_hash": "b949e3aaa4443f58f2fbdba70507cff5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/search-emails.sh": {
+    "mtime": 1796182309.0415397,
+    "seen": 1796230909.734537,
+    "ast_hash": "baf46120aecd9c3e4dc853b99a76ad6e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/send-draft.sh": {
+    "mtime": 1796182309.041351,
+    "seen": 1796230909.734537,
+    "ast_hash": "3d6c702aa45bd5d4a0c351943fe2d3b2",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/scripts/send-email.sh": {
+    "mtime": 1796182309.0414732,
+    "seen": 1796230909.734538,
+    "ast_hash": "b0c1915f506c1537b8ed0c00e4b341c7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/SKILL.md": {
+    "mtime": 1796182309.0397632,
+    "seen": 1796230909.772691,
+    "ast_hash": "04ae14ee4fca14d5a870d096478b4fba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/apple-mail/reference/applescript-patterns.md": {
+    "mtime": 1796182309.0407841,
+    "seen": 1796230909.772692,
+    "ast_hash": "58e21d04468e02a737069e9c7af93bf1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/applescript/SKILL.md": {
+    "mtime": 1796182400.3829217,
+    "seen": 1796230909.772692,
+    "ast_hash": "3678e82f153979a16a30ad38c8a2e74a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/applescript/references/advanced-patterns.md": {
+    "mtime": 1796182400.3831704,
+    "seen": 1796230909.772693,
+    "ast_hash": "e96ead44889b1560577ff13aae575b85",
+    "semantic_hash": ""
+  },
+  ".agents/skills/applescript/references/security-examples.md": {
+    "mtime": 1796182400.3831308,
+    "seen": 1796230909.772694,
+    "ast_hash": "a50e63f53ed301814461e7eb319a7a68",
+    "semantic_hash": ""
+  },
+  ".agents/skills/applescript/references/threat-model.md": {
+    "mtime": 1796182400.3831694,
+    "seen": 1796230909.772694,
+    "ast_hash": "b31563f81c136c1b96c708a3e8783406",
     "semantic_hash": ""
   }
 }

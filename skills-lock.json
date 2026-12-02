@@ -1,41 +1,62 @@
 {
-  "version": 1,
   "skills": {
+    "apple-mail": {
+      "commit": "25345762ad42e0c563135ad606d8ed1cd15a27e3",
+      "computedHash": "34ddda371eab67e81748d252cb7aac6f0f960cd4739ba2a1653f51d0b54aaa61",
+      "skillPath": "plugins/apple-mail/skills/apple-mail/SKILL.md",
+      "source": "rbouschery/marketplace",
+      "sourceType": "github"
+    },
+    "applescript": {
+      "commit": "dcc4c2f81608ccc10d21e920e6552f09aae0b813",
+      "computedHash": "a5d90a0bcaa34e36cac74b815d6aaa2904a21408b378ee7612d78ff8164568de",
+      "skillPath": "skills/applescript/SKILL.md",
+      "source": "martinholovsky/claude-skills-generator",
+      "sourceType": "github"
+    },
     "cc-switch": {
-      "source": "hsiifu3/cc-switch-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "SKILL.md",
-      "computedHash": "135810f389bfbc0895329be91dde3a4a2b1245f0d1b2617ed037bc7610e39449"
+      "source": "hsiifu3/cc-switch-skill",
+      "sourceType": "github"
     },
     "cli-anything-ccswitch": {
-      "source": "hkuds/cli-anything",
-      "sourceType": "github",
+      "computedHash": "04150af06b605a04a69874ed8d3a723efac19f46db1226ff4058964088e063e6",
       "skillPath": "skills/cli-anything-ccswitch/SKILL.md",
-      "computedHash": "ac3f316d9a6bdbe1057478bcd90a1586ecd8fc508577423ce36d9dfc1dcba867"
+      "source": "hkuds/cli-anything",
+      "sourceType": "github"
     },
     "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "macos-development": {
-      "source": "rshankras/claude-code-apple-skills",
-      "sourceType": "github",
+      "computedHash": "388d0300eea7c8eb03ff1d4a1ac5e0d8846cd131494b8537c699683b778b20cd",
       "skillPath": "skills/macos/SKILL.md",
-      "computedHash": "294b31742ef3f87e13859714c402081845eaebd52e4691c716f5ed38c4013936"
+      "source": "rshankras/claude-code-apple-skills",
+      "sourceType": "github"
     },
     "prompt-improver": {
-      "source": "dotneet/claude-code-marketplace",
-      "sourceType": "github",
+      "computedHash": "2ede38fa253fbd34fb4862e6aa7ecbd1be006267897712578e9909ca10d6cf3d",
       "skillPath": "prompt/skills/prompt-improver/SKILL.md",
-      "computedHash": "7111adb20ba1fe46e6911b52005745dcd69832f5c9c0abc7a14db09d25dac727"
+      "source": "dotneet/claude-code-marketplace",
+      "sourceType": "github"
     },
     "use-freellmapi": {
-      "source": "ivy00johns/skill-madness",
-      "sourceType": "github",
+      "computedHash": "a66b940aae4f6d6b9dc694045963f58f60f744c74c7c0f78951670be43ff2bae",
       "skillPath": "skills/workflows/use-freellmapi/SKILL.md",
-      "computedHash": "b48b6df83b127d0fc860f6c129d473d320b3ed76d0656720f07dd5611cf46fce"
+      "source": "ivy00johns/skill-madness",
+      "sourceType": "github"
+    },
+    "zoho-mail": {
+      "commit": "f484c8265e70ec910a57342389cca5c5de7d8167",
+      "computedHash": "a5c47ea19a63d2c22484a848d2180d9ee5e15c79e56a444c0c4b70ae8dca274f",
+      "skillPath": "skills/zoho-mail/SKILL.md",
+      "source": "membranedev/application-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

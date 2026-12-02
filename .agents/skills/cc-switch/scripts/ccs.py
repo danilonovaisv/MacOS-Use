@@ -13,6 +13,7 @@ SETTINGS_PATH = Path.home() / ".cc-switch" / "settings.json"
 
 LIVE_CONFIGS = {
     "claude": {"settings": Path.home() / ".claude" / "settings.json"},
+    "claude-desktop": {"settings": Path.home() / ".claude" / "claude_desktop_config.json"},
     "codex": {
         "auth": Path.home() / ".codex" / "auth.json",
         "config": Path.home() / ".codex" / "config.toml",
@@ -21,15 +22,31 @@ LIVE_CONFIGS = {
         "env": Path.home() / ".gemini" / ".env",
         "settings": Path.home() / ".gemini" / "settings.json",
     },
-    "opencode": {"config": Path.home() / ".opencode" / "config.json"},
+    "grokbuild": {"config": Path.home() / ".grok" / "config.toml"},
+    "opencode": {"config": Path.home() / ".opencode" / "opencode.json"},
+    "openclaw": {"config": Path.home() / ".openclaw" / "openclaw.json"},
+    "hermes": {"config": Path.home() / ".hermes" / "config.yaml"},
 }
 
-APP_TYPES = ["claude", "codex", "gemini", "opencode"]
+APP_TYPES = [
+    "claude",
+    "claude-desktop",
+    "codex",
+    "gemini",
+    "grokbuild",
+    "opencode",
+    "openclaw",
+    "hermes",
+]
 SETTINGS_KEY_MAP = {
     "claude": "currentProviderClaude",
+    "claude-desktop": "currentProviderClaudeDesktop",
     "codex": "currentProviderCodex",
     "gemini": "currentProviderGemini",
+    "grokbuild": "currentProviderGrokbuild",
     "opencode": "currentProviderOpencode",
+    "openclaw": "currentProviderOpenclaw",
+    "hermes": "currentProviderHermes",
 }
 
 
@@ -57,25 +74,31 @@ def _mask_key(key):
 
 
 def _extract_info(app, cfg):
-    if app == "claude":
+    if app in ("claude", "claude-desktop"):
         env = cfg.get("env", {})
         base = env.get("ANTHROPIC_BASE_URL", "official")
         model = cfg.get("model", "")
         return f"model={model} base={base}" if model else f"base={base}"
-    elif app == "codex":
+    elif app in ("codex", "grokbuild"):
         config_str = cfg.get("config", "")
         base = ""
         for line in config_str.split("\n"):
             if "base_url" in line and "=" in line:
                 base = line.split("=", 1)[1].strip().strip('"')
                 break
-        return f"base={base}" if base else ""
+        return f"base={base}" if base else "base=official"
     elif app == "gemini":
         env = cfg.get("env", {})
         return f"base={env.get('GOOGLE_GEMINI_BASE_URL', 'official')}"
     elif app == "opencode":
+        if "options" in cfg and isinstance(cfg["options"], dict):
+            return f"base={cfg['options'].get('baseURL', 'official')}"
         names = list(cfg.get("provider", {}).keys())
-        return f"providers={','.join(names)}" if names else ""
+        return f"providers={','.join(names)}" if names else "base=official"
+    elif app == "openclaw":
+        return f"base={cfg.get('baseUrl', 'official')}"
+    elif app == "hermes":
+        return f"base={cfg.get('base_url', 'official')}"
     return ""
 
 
@@ -254,7 +277,55 @@ def _write_live_config(app, cfg):
     elif app == "opencode":
         config_path = LIVE_CONFIGS["opencode"]["config"]
         config_path.parent.mkdir(parents=True, exist_ok=True)
-        config_path.write_text(json.dumps(cfg, indent=2) + "\n")
+        existing = {}
+        if config_path.exists():
+            try:
+                existing = json.loads(config_path.read_text())
+            except (json.JSONDecodeError, OSError):
+                pass
+        if "npm" in cfg or "options" in cfg:
+            providers = existing.get("provider", {})
+            providers["freellmapi"] = cfg
+            existing["provider"] = providers
+            config_path.write_text(json.dumps(existing, indent=2) + "\n")
+        else:
+            config_path.write_text(json.dumps(cfg, indent=2) + "\n")
+
+    elif app == "grokbuild":
+        config_path = LIVE_CONFIGS["grokbuild"]["config"]
+        config_path.parent.mkdir(parents=True, exist_ok=True)
+        config_str = cfg.get("config", "")
+        if config_path.exists():
+            preserved = _extract_grok_preserved(config_path)
+            if "[models]" in config_str:
+                new_text = config_str.strip() + ("\n\n" + preserved if preserved else "") + "\n"
+            else:
+                new_text = (preserved + "\n") if preserved else config_str
+            config_path.write_text(new_text)
+        else:
+            config_path.write_text(config_str)
+
+    elif app in ("claude-desktop", "openclaw", "hermes"):
+        # State is tracked in CC Switch SQLite DB & settings.json; desktop/daemon apps read it via CC Switch.
+        pass
+
+
+def _extract_grok_preserved(config_path):
+    """Preserve [marketplace], [cli], [ui], [plugins] sections in ~/.grok/config.toml."""
+    if not config_path.exists():
+        return ""
+    lines = config_path.read_text().split("\n")
+    kept, keep = [], False
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("["):
+            if stripped.startswith("[models") or stripped.startswith("[model.") or stripped == "[model]":
+                keep = False
+            else:
+                keep = True
+        if keep:
+            kept.append(line)
+    return "\n".join(kept).strip()
 
 
 def _extract_codex_extra(config_path):

@@ -245,16 +245,33 @@ def _write_live_config(app, cfg):
 
     elif app == "codex":
         auth_path = LIVE_CONFIGS["codex"]["auth"]
+        oauth_backup = auth_path.parent / "auth.oauth.backup.json"
         config_path = LIVE_CONFIGS["codex"]["config"]
         auth_path.parent.mkdir(parents=True, exist_ok=True)
-        auth_path.write_text(json.dumps(cfg.get("auth", {}), indent=2))
+        # Preserve ChatGPT/Codex OAuth tokens before switching away, and restore when auth is empty
+        if auth_path.exists():
+            try:
+                cur_auth = json.loads(auth_path.read_text())
+                if cur_auth.get("auth_mode") == "chatgpt" or "tokens" in cur_auth:
+                    oauth_backup.write_text(json.dumps(cur_auth, indent=2) + "\n")
+                    os.chmod(oauth_backup, 0o600)
+            except (json.JSONDecodeError, OSError):
+                pass
+        incoming_auth = cfg.get("auth", {})
+        if incoming_auth:
+            auth_path.write_text(json.dumps(incoming_auth, indent=2) + "\n")
+            os.chmod(auth_path, 0o600)
+        elif oauth_backup.exists():
+            auth_path.write_text(oauth_backup.read_text())
+            os.chmod(auth_path, 0o600)
+        else:
+            auth_path.write_text("{}\n")
+
         config_str = cfg.get("config", "")
         if config_str:
-            existing_extra = _extract_codex_extra(config_path)
-            config_path.write_text(config_str)
-            if existing_extra:
-                with open(config_path, "a") as f:
-                    f.write("\n" + existing_extra + "\n")
+            existing_text = config_path.read_text() if config_path.exists() else ""
+            merged_toml = _merge_codex_toml(config_str, existing_text)
+            config_path.write_text(merged_toml)
         _write_codex_model_catalog(cfg.get("modelCatalog"))
 
     elif app == "gemini":
@@ -328,22 +345,103 @@ def _extract_grok_preserved(config_path):
     return "\n".join(kept).strip()
 
 
-def _extract_codex_extra(config_path):
-    """Preserve non-provider TOML sections ([mcp_servers], [desktop], [plugins], etc.) for Codex App & CLI."""
-    if not config_path.exists():
-        return ""
-    lines = config_path.read_text().split("\n")
-    extra_lines, keep = [], False
+def _parse_toml_blocks(toml_text):
+    """Split TOML text into (root_lines, [(section_header, body_lines), ...])."""
+    root_lines = []
+    sections = []
+    cur_header = None
+    cur_lines = []
+    for line in toml_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[") and not stripped.startswith("#"):
+            if cur_header is not None:
+                sections.append((cur_header, cur_lines))
+            cur_header = stripped
+            cur_lines = []
+        else:
+            if cur_header is None:
+                root_lines.append(line)
+            else:
+                cur_lines.append(line)
+    if cur_header is not None:
+        sections.append((cur_header, cur_lines))
+    return root_lines, sections
+
+
+def _dedup_kv_lines(lines):
+    """Deduplicate key = value assignments inside a single TOML block while keeping order."""
+    seen_keys = set()
+    out = []
     for line in lines:
         stripped = line.strip()
-        if stripped.startswith("["):
-            if stripped.startswith("[model_providers") or stripped.startswith("[profiles"):
-                keep = False
-            else:
-                keep = True
-        if keep:
-            extra_lines.append(line)
-    return "\n".join(extra_lines).strip()
+        if stripped and not stripped.startswith("#") and "=" in stripped:
+            key = stripped.split("=", 1)[0].strip()
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+        out.append(line)
+    while out and not out[-1].strip():
+        out.pop()
+    return out
+
+
+def _merge_codex_toml(provider_toml, existing_toml):
+    """Merge provider root/[model_providers]/[profiles] with existing Codex sections without duplicate keys."""
+    import tomllib
+
+    prov_root, prov_sections = _parse_toml_blocks(provider_toml)
+    _, exist_sections = _parse_toml_blocks(existing_toml)
+
+    # Root keys come strictly from the target provider (avoids leaking model_provider="custom" into Official)
+    out_parts = []
+    clean_root = _dedup_kv_lines(prov_root)
+    if clean_root:
+        out_parts.append("\n".join(clean_root))
+
+    merged_sections = {}
+    section_order = []
+
+    def add_section(hdr, body, overwrite=False):
+        # Skip empty parent marker headers like [hooks.state] that can collide with subtables
+        non_empty = [ln for ln in body if ln.strip() and not ln.strip().startswith("#")]
+        if not non_empty and hdr in ("[hooks]", "[hooks.state]", "[profiles]", "[projects]", "[plugins]"):
+            return
+        clean_body = _dedup_kv_lines(body)
+        if hdr not in merged_sections:
+            section_order.append(hdr)
+            merged_sections[hdr] = clean_body
+        elif overwrite:
+            merged_sections[hdr] = clean_body
+
+    # 1. Add [model_providers.*] and [profiles.*] from target provider
+    for hdr, body in prov_sections:
+        if hdr.startswith("[model_providers") or hdr.startswith("[profiles"):
+            add_section(hdr, body, overwrite=True)
+
+    # 2. Preserve [model_providers.freellmapi] and [profiles.freellmapi] from existing file so `codex-free` keeps working
+    for hdr, body in exist_sections:
+        if hdr in ("[model_providers.freellmapi]", "[profiles.freellmapi]"):
+            add_section(hdr, body, overwrite=False)
+
+    # 3. Add all non-provider sections from existing live file first (freshest user state)
+    for hdr, body in exist_sections:
+        if not hdr.startswith("[model_providers") and not hdr.startswith("[profiles"):
+            add_section(hdr, body, overwrite=True)
+
+    # 4. Fill in any non-provider sections from provider_toml that were missing in existing_toml
+    for hdr, body in prov_sections:
+        if not hdr.startswith("[model_providers") and not hdr.startswith("[profiles"):
+            add_section(hdr, body, overwrite=False)
+
+    for hdr in section_order:
+        body = merged_sections[hdr]
+        block = hdr + ("\n" + "\n".join(body) if body else "")
+        out_parts.append(block)
+
+    final_text = "\n\n".join(p for p in out_parts if p.strip()) + "\n"
+    # Strict gate: validate with Python stdlib TOML parser before touching disk!
+    tomllib.loads(final_text)
+    return final_text
 
 
 def _write_codex_model_catalog(catalog_cfg):

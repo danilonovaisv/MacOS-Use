@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mac-cleanup-py"
+version = "1.0.0"
+description = "A comprehensive macOS cleanup tool for freeing disk space"
+requires-python = ">=3.8"
+keywords = ["macos", "cleanup", "disk-space", "utility"]
+license = "MIT"
+
+[project.scripts]
+mac-cleanup = "mac_cleanup.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mac-cleanup/mac-cleanup-py"
+
+[tool.setuptools.packages.find]
+where = ["."]

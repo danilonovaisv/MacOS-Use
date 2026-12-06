@@ -2256,9 +2256,9 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1796182400.3875813,
-    "seen": 1796230909.771302,
-    "ast_hash": "033c6d3545c04249d2100bf3c4a96a2b",
+    "mtime": 1796243345.7419457,
+    "seen": 1796302864.8285902,
+    "ast_hash": "b23444eb2feff78c98906ffa6cf9f6cd",
     "semantic_hash": ""
   },
   "src/database/db.py": {
@@ -14688,9 +14688,9 @@
     "semantic_hash": ""
   },
   ".agents/skills/cc-switch/scripts/ccs.py": {
-    "mtime": 1796164844.7794242,
-    "seen": 1796177109.640298,
-    "ast_hash": "743bff76c10ff1f958a197d01f2591ba",
+    "mtime": 1796245403.907831,
+    "seen": 1796302864.795071,
+    "ast_hash": "348a4b60f2b68f2618c1d08e645afcb8",
     "semantic_hash": ""
   },
   ".agents/skills/use-freellmapi/skill-review-report.json": {
@@ -15189,6 +15189,42 @@
     "mtime": 1796182400.3831694,
     "seen": 1796230909.772694,
     "ast_hash": "b31563f81c136c1b96c708a3e8783406",
+    "semantic_hash": ""
+  },
+  ".agents/skills/zoho-mail/SKILL.md": {
+    "mtime": 1796243345.7328007,
+    "seen": 1796302864.832774,
+    "ast_hash": "2fa284ea0cc8a1383a35ac3173f7ff10",
+    "semantic_hash": ""
+  },
+  "mac-cleanup-py/mac_cleanup/__init__.py": {
+    "mtime": 1796490735.5496926,
+    "seen": 1796493003.6587148,
+    "ast_hash": "c4ced1258fd0c6aaf19bb2df866bd6fa",
+    "semantic_hash": ""
+  },
+  "mac-cleanup-py/mac_cleanup/cleanup_manager.py": {
+    "mtime": 1796490787.012778,
+    "seen": 1796493003.658716,
+    "ast_hash": "df5c2ca76dd04794801f44b2b0e79b74",
+    "semantic_hash": ""
+  },
+  "mac-cleanup-py/mac_cleanup/cli.py": {
+    "mtime": 1796490752.354164,
+    "seen": 1796493003.658717,
+    "ast_hash": "5ffc61c69c78546fd6cf012d4f637bc5",
+    "semantic_hash": ""
+  },
+  "mac-cleanup-py/pyproject.toml": {
+    "mtime": 1796490817.4256916,
+    "seen": 1796493003.6587179,
+    "ast_hash": "ebe84a6282575648a5f39b9de48e5ba6",
+    "semantic_hash": ""
+  },
+  "mac-cleanup-py/README.md": {
+    "mtime": 1796490602.8912878,
+    "seen": 1796493003.690559,
+    "ast_hash": "34eaf95530215f40eb2caa512806ccf0",
     "semantic_hash": ""
   }
 }
